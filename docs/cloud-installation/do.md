@@ -59,7 +59,7 @@ You'll need to create a Space (Digital Ocean's object storage) for the toolkit t
 
 Add the following environment variables exactly as shown (be careful with underscores vs. dashes and avoid any leading/trailing spaces):
 
-1. `API_KEY`: Your API key (e.g., `test123` for testing - change for production)
+1. `API_KEY`: Your API key (generate one with `openssl rand -hex 32`)
 2. `S3_ENDPOINT_URL`: The URL of your Space (copied from Step 3)
 3. `S3_ACCESS_KEY`: The access key from Step 3
 4. `S3_SECRET_KEY`: The secret key from Step 3
@@ -83,7 +83,7 @@ Add the following environment variables exactly as shown (be careful with unders
 3. Fork the collection to your workspace
 4. Create a new environment:
    - Name it "Digital Ocean" or similar
-   - Add a variable `x-api-key` with the value matching your API_KEY (e.g., `test123`)
+   - Add a variable `x-api-key` with the value matching your API_KEY
    - Add a variable `base_url` with the value of your app's URL (shown in the Digital Ocean dashboard)
    - Save the environment
 5. In the collection, navigate to the `toolkit/authenticate` endpoint and click Send

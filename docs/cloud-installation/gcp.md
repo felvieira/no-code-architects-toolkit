@@ -106,7 +106,7 @@ Enable the following APIs:
 
 ### 7. Add Environment Variables
 - Add the following environment variables:
-- `API_KEY`: Your API key (e.g., `Test123`).
+- `API_KEY`: Your API key (generate one with `openssl rand -hex 32`).
 - `GCP_BUCKET_NAME`: The name of your Cloud Storage bucket.
 - `GCP_SA_CREDENTIALS`: The JSON key of your service account.
   - Paste the **entire contents** of the downloaded JSON key file into this field.

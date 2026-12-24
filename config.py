@@ -23,6 +23,9 @@ import logging
 API_KEY = os.environ.get('API_KEY')
 if not API_KEY:
     raise ValueError("API_KEY environment variable is not set")
+# Example keys published in this repository's docs
+if API_KEY.strip().lower() in {'your_api_key', 'your_api_key_here', 'test123'}:
+    raise ValueError("API_KEY is an example value from the docs. Generate your own, e.g. openssl rand -hex 32")
 
 # Storage path setting
 LOCAL_STORAGE_PATH = os.environ.get('LOCAL_STORAGE_PATH', '/tmp')

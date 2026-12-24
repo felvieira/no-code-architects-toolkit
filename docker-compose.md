@@ -129,8 +129,8 @@ SSL_EMAIL=user@example.com
 
 # API_KEY
 # Purpose: Used for API authentication.
-# Requirement: Mandatory.
-API_KEY=your_api_key_here
+# Requirement: Mandatory. Generate one with: openssl rand -hex 32
+API_KEY=
 
 # s3 Compatible Storage Env Vars
 #
