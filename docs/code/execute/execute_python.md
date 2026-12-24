@@ -4,6 +4,8 @@
 
 The `/v1/code/execute/python` endpoint allows users to execute Python code on the server. This endpoint is part of the version 1.0 API structure defined in `app.py`. It is designed to provide a secure and controlled environment for executing Python code, with features like input validation, output capturing, and timeout handling.
 
+This endpoint is disabled by default and returns 404. Set the environment variable `ENABLE_PYTHON_EXECUTION=true` to enable it. The code runs without isolation and can read the container's credentials.
+
 ## 2. Endpoint
 
 **URL Path:** `/v1/code/execute/python`

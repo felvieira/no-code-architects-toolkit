@@ -133,7 +133,11 @@ Each endpoint is supported by robust payload validation and detailed API documen
 
 #### `API_KEY`
 - **Purpose**: Used for API authentication.
-- **Requirement**: Mandatory.
+- **Requirement**: Mandatory. The example values from these docs are refused; generate one with `openssl rand -hex 32`.
+
+#### `ENABLE_PYTHON_EXECUTION`
+- **Purpose**: Set to `true` to enable `/v1/code/execute/python`. Anyone holding the `API_KEY` can then run any code in the container and read its credentials.
+- **Requirement**: Optional. Disabled by default (the route returns 404).
 
 ---
 

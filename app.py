@@ -25,6 +25,7 @@ import os
 import time
 from version import BUILD_NUMBER  # Import the BUILD_NUMBER
 from app_utils import log_job_status  # Import the log_job_status function
+from config import ENABLE_PYTHON_EXECUTION
 
 MAX_QUEUE_LENGTH = int(os.environ.get('MAX_QUEUE_LENGTH', 0))
 
@@ -224,7 +225,6 @@ def create_app():
     from routes.v1.image.convert.image_to_video import v1_image_convert_video_bp
     from routes.v1.toolkit.test import v1_toolkit_test_bp
     from routes.v1.toolkit.authenticate import v1_toolkit_auth_bp
-    from routes.v1.code.execute.execute_python import v1_code_execute_bp
     from routes.v1.s3.upload import v1_s3_upload_bp
     from routes.v1.video.thumbnail import v1_video_thumbnail_bp
     from routes.v1.media.download import v1_media_download_bp
@@ -252,7 +252,9 @@ def create_app():
     app.register_blueprint(v1_image_convert_video_bp)
     app.register_blueprint(v1_toolkit_test_bp)
     app.register_blueprint(v1_toolkit_auth_bp)
-    app.register_blueprint(v1_code_execute_bp)
+    if ENABLE_PYTHON_EXECUTION:
+        from routes.v1.code.execute.execute_python import v1_code_execute_bp
+        app.register_blueprint(v1_code_execute_bp)
     app.register_blueprint(v1_s3_upload_bp)
     app.register_blueprint(v1_video_thumbnail_bp)
     app.register_blueprint(v1_media_download_bp)

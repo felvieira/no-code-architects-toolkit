@@ -27,6 +27,9 @@ if not API_KEY:
 if API_KEY.strip().lower() in {'your_api_key', 'your_api_key_here', 'test123'}:
     raise ValueError("API_KEY is an example value from the docs. Generate your own, e.g. openssl rand -hex 32")
 
+# Runs any code sent by the caller, with access to this container's secrets and network
+ENABLE_PYTHON_EXECUTION = os.environ.get('ENABLE_PYTHON_EXECUTION', '').strip().lower() == 'true'
+
 # Storage path setting
 LOCAL_STORAGE_PATH = os.environ.get('LOCAL_STORAGE_PATH', '/tmp')
 
